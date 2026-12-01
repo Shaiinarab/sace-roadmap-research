@@ -12,7 +12,18 @@
   <link rel="stylesheet" href="./assets/site.css">
   <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
   <script type="module" src="./assets/main.js"></script>
-</head>
+<style>
+  .planner{border:1px solid #294454;border-radius:22px;padding:24px;background:linear-gradient(145deg,#13232d,#101820)}
+  .planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .planner label{display:block;color:#b8cbd2;font-size:13px;margin-bottom:7px}
+  .planner select,.planner input{width:100%;padding:11px;border:1px solid #38515e;border-radius:10px;background:#0b151d;color:#eef6f7}
+  .planner-output{margin-top:18px;padding:16px;border-radius:14px;background:#0b171f;border:1px solid #2d4857;color:#d9e7e9;min-height:110px}
+  .planner-output strong{color:#b8f36b}
+  .planner-topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .planner-topics label{border:1px solid #38515e;border-radius:999px;padding:7px 12px;margin:0}
+  .planner-topics input{width:auto;margin-left:6px}
+  @media(max-width:650px){.planner-grid{grid-template-columns:1fr}}
+  </style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">ZR</span><span>ZAND <b>RESEARCHER</b></span></a>
@@ -26,7 +37,7 @@
         <h1>از کنجکاوی تا<br><em>مقاله علمی قابل دفاع.</em></h1>
         <p class="lead">یک مسیر عملی برای یادگیری پژوهش، ساختن شواهد، تحلیل داده و نگارش مقاله علمی؛ طراحی‌شده برای دانشجوی مهندسی کامپیوتر در زند شیراز.</p>
         <div class="hero-actions"><a class="button primary" href="#roadmap">مشاهده مسیر یادگیری <span>←</span></a><a class="button secondary" href="#assessment">شروع با ارزیابی سطح</a></div>
-        <div class="hero-note">نسخه اولیه · برنامه نهایی پس از ارزیابی و تعیین ظرفیت هفتگی تنظیم می‌شود.</div>
+        <div class="hero-note">نسخه منعطف · دامنه و سرعت یادگیری با زمان واقعی و پیشرفت تنظیم می‌شود.</div>
       </div>
       <aside class="hero-panel">
         <div class="panel-top"><span>RESEARCH PATH / 2027</span><span class="status">IN DESIGN</span></div>
@@ -51,9 +62,57 @@
       <div class="method-list"><div><b>01</b><span><strong>مطالعه هدفمند</strong><small>منبع محدود و معتبر، با سؤال مشخص</small></span></div><div><b>02</b><span><strong>تمرین فعال</strong><small>تحلیل مقاله، کدنویسی یا طراحی مطالعه</small></span></div><div><b>03</b><span><strong>بازخورد تکرارشونده</strong><small>بازبینی هفتگی و اصلاح مسیر</small></span></div><div><b>04</b><span><strong>ثبت شواهد</strong><small>نسخه‌بندی، ارجاع‌دهی و بازتولیدپذیری</small></span></div></div>
     </section>
     <section class="section deliverables" id="deliverables"><div class="section-heading"><div><p class="eyebrow">TARGET OUTPUTS</p><h2>در پایان چه چیزی خواهیم داشت؟</h2></div><p>خروجی‌ها قابل مشاهده و ارزیابی‌اند؛ هیچ داده یا نتیجه‌ای برای زیباتر شدن مقاله جعل نمی‌شود.</p></div><div class="deliverable-grid"><span>پروپوزال پژوهشی کامل</span><span>مرور ادبیات با حداقل ۳۰ منبع</span><span>مخزن کد و دفترچه بازتولیدپذیر</span><span>داده یا پروتکل ارزیابی مستند</span><span>مقاله فارسی و نسخه انگلیسی</span><span>پوستر یا ارائه ۱۰ دقیقه‌ای</span><span>ایمیل حرفه‌ای به استاد</span><span>فهرست محل‌های انتشار معتبر</span></div></section>
-    <section class="section assessment" id="assessment"><div><p class="eyebrow">START WITH THE BASELINE</p><h2>اول سطح واقعی را بسنجیم.</h2><p>برنامه نهایی پس از پاسخ به ارزیابی ۱۰ سؤالی و مشخص‌شدن ساعت هفتگی، دسترسی‌ها و علایق پژوهشی شخصی‌سازی خواهد شد.</p></div><a class="button primary" href="https://github.com/Shaiinarab/zand-researcher/issues/new?title=Researcher%20baseline%20assessment" target="_blank" rel="noreferrer">ثبت ارزیابی در مخزن ↗</a></section>
+    
+    <section class="section" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">ADAPTIVE STUDY PLANNER</p><h2>برنامه را با ظرفیت واقعی تنظیم کن</h2></div><p>پیش‌فرض محافظه‌کارانه است: یک مسیر اصلی، تمرین کوچک و بازبینی منظم. افزونه‌ها فقط وقتی اضافه می‌شوند که زمان و پیش‌نیاز اجازه بدهند.</p></div>
+      <div class="planner">
+        <div class="planner-grid">
+          <div><label for="zr-hours">زمان قابل‌تعهد در هفته</label><select id="zr-hours"><option value="1">۱ ساعت</option><option value="2" selected>۲ ساعت</option><option value="3">۳ ساعت</option><option value="4">۴ ساعت</option><option value="6">۶ ساعت</option><option value="8">۸ ساعت</option></select></div>
+          <div><label for="zr-level">هدف فعلی</label><select id="zr-level"><option value="starter">ساخت پایه پژوهش</option><option value="paper">حرکت به‌سمت مقاله</option><option value="explore">کاوش چند حوزه</option></select></div>
+        </div>
+        <div style="margin-top:18px"><label>حوزه‌های مورد علاقه (یک حوزه اصلی کافی است)</label>
+          <div class="planner-topics">
+            <label><input type="checkbox" name="zr-topic" value="هوش مصنوعی کاربردی" checked>هوش مصنوعی</label>
+            <label><input type="checkbox" name="zr-topic" value="تحلیل داده و یادگیری ماشین">تحلیل داده و ML</label>
+            <label><input type="checkbox" name="zr-topic" value="امنیت و حریم خصوصی">امنیت</label>
+            <label><input type="checkbox" name="zr-topic" value="سایکوآکوستیک و موسیقی">سایکوآکوستیک</label>
+            <label><input type="checkbox" name="zr-topic" value="بازی و تعامل انسان-کامپیوتر">بازی و HCI</label>
+            <label><input type="checkbox" name="zr-topic" value="کوانتوم و محاسبات نوین">محاسبات کوانتومی</label>
+            <label><input type="checkbox" name="zr-topic" value="بیوانفورماتیک">بیوانفورماتیک</label>
+          </div>
+        </div>
+        <div class="planner-output" id="zr-plan" aria-live="polite"></div>
+        <p class="hero-note">این محاسبه تخمین ظرفیت است، نه تضمین اتمام مقاله. زمان واقعی هر ماه ثبت و دامنه پژوهش دوباره تنظیم می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود.</p>
+      </div>
+    </section>
+    <section class="section assessment" id="assessment"><div><p class="eyebrow">START WITH THE BASELINE</p><h2>اول سطح واقعی را بسنجیم.</h2><p>ارزیابی اولیه انجام شده است. این برنامه‌ریز محلی، حجم کار را بر اساس زمان هفتگی و حوزه انتخابی تنظیم می‌کند؛ بدون ثبت یا ارسال پاسخ‌ها.</p></div><a class="button primary" href="https://github.com/Shaiinarab/zand-researcher/issues/new?title=Researcher%20baseline%20assessment" target="_blank" rel="noreferrer">ثبت ارزیابی در مخزن ↗</a></section>
     <section class="section resources" id="resources"><p class="eyebrow">OPEN TOOLKIT</p><h2>ابزارهای مسیر پژوهش</h2><div class="resource-links"><a href="https://scholar.google.com/" target="_blank" rel="noreferrer">Google Scholar ↗</a><a href="https://www.semanticscholar.org/" target="_blank" rel="noreferrer">Semantic Scholar ↗</a><a href="https://www.zotero.org/" target="_blank" rel="noreferrer">Zotero ↗</a><a href="https://jupyter.org/" target="_blank" rel="noreferrer">Jupyter ↗</a><a href="https://pandas.pydata.org/docs/" target="_blank" rel="noreferrer">Pandas ↗</a><a href="https://scikit-learn.org/stable/" target="_blank" rel="noreferrer">scikit-learn ↗</a></div></section>
   </main>
   <footer><span>ZAND RESEARCHER · SHIRAZ</span><span>پژوهش خوب با سؤال درست شروع می‌شود.</span><a href="https://github.com/Shaiinarab/zand-researcher">Source on GitHub ↗</a></footer>
+
+  <script>
+  (function(){
+    const hours=document.getElementById('zr-hours');
+    const goal=document.getElementById('zr-level');
+    const output=document.getElementById('zr-plan');
+    const topics=Array.from(document.querySelectorAll('input[name="zr-topic"]'));
+    function update(){
+      const h=Number(hours.value);
+      const chosen=topics.filter(x=>x.checked).map(x=>x.value);
+      const total=h*52;
+      let scope='یک سؤال پژوهشی محدود، یک دیتاست عمومی، یک baseline و یک معیار اصلی.';
+      let cadence='یک تحویل‌دادنی کوچک در هر دو هفته؛ هفته‌های بین آن برای مطالعه و مرور.';
+      if(h>=3 && h<=4){scope='یک سؤال محدود، مرور منابع هدفمند، یک دیتاست، مقایسه دو baseline و تحلیل خطا.';cadence='هر هفته یک خروجی کوچک؛ هر چهار هفته یک بازبینی دامنه.';}
+      if(h>=5){scope='یک سؤال دقیق، مقایسه چند baseline، تحلیل حساسیت یا آزمون robustness در صورت امکان.';cadence='دو بلوک یادگیری و یک بلوک اجرا/مستندسازی در هفته؛ یک هفته ذخیره در هر ماه.';}
+      if(goal.value==='starter'){scope='اول سواد پژوهش، خواندن مقاله، مبانی آمار و Python؛ هنوز موضوع مقاله را قطعی نکن. '+scope;}
+      if(goal.value==='explore'){scope='در ماه اول فقط دو حوزه را با مقاله‌خوانی مقدماتی مقایسه کن؛ سپس یکی را انتخاب کن. '+scope;}
+      if(goal.value==='paper'){scope='پس از تأیید استاد یا منتور و امکان داده، به یک سؤال قابل ارزیابی متعهد شو. '+scope;}
+      const topicText=chosen.length?chosen.join('، '):'هنوز حوزه‌ای انتخاب نشده';
+      output.innerHTML='<strong>ظرفیت سالانه:</strong> '+total+' ساعت در ۵۲ هفته (با فرض پایداری همین زمان).<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+'<br><strong>ریتم:</strong> '+cadence+'<br><strong>نکته:</strong> اگر فقط ۱ تا ۲ ساعت در هفته داری، یک مسیر اصلی را نگه دار و موضوعات دیگر را به فهرست بعداً منتقل کن.';
+    }
+    [hours,goal,...topics].forEach(x=>x.addEventListener('change',update));
+    update();
+  })();
+  </script>
 </body>
 </html>
