@@ -1,0 +1,15 @@
+{
+  "name": "zand-researcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persian-first academic research learning roadmap for computer engineering students",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "check": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "htmx.org": "4.0.2",
+    "typescript": "7.0.2"
+  }
+}
