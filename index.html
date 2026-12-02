@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./assets/site.css">
   <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
   <script type="module" src="./assets/main.js"></script>
+  <script defer src="./assets/planner.js"></script>
 <style>
   .planner{border:1px solid #294454;border-radius:22px;padding:24px;background:linear-gradient(145deg,#13232d,#101820)}
   .planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
@@ -86,6 +87,7 @@
           </div>
         </div>
         <div class="planner-output" id="zr-plan" aria-live="polite"></div>
+        <div class="planner-controls" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="zr-save" class="button secondary">ذخیره تنظیمات</button><button type="button" id="zr-export" class="button secondary">خروجی JSON</button><button type="button" id="zr-reset" class="button secondary">بازنشانی تنظیمات</button><span id="zr-save-status" role="status" aria-live="polite"></span></div>
         <p class="hero-note">این محاسبه تخمین ظرفیت است، نه تضمین اتمام مقاله. زمان واقعی هر ماه ثبت و دامنه پژوهش دوباره تنظیم می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود.</p>
       </div>
     </section>
