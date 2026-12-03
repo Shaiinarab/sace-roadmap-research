@@ -68,3 +68,18 @@ python3 -m http.server 8080
 ## وضعیت
 
 این مخزن مسیر آموزشی پیشنهادی و ابزار برنامه‌ریز را ارائه می‌کند. اجرای واقعی جلسه‌ها، حضور استاد مشاور، انتخاب موضوع و زمان‌بندی نهایی باید با مسئولان مربوط هماهنگ شود.
+
+
+## اتصال به اکوسیستم Zand CE
+
+این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/zand-ce-association/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/zand-ce-association/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
+
+- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/workshop-zero/)
+- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/bootcraft-workshops/)
+- [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-researcher/)
+- [CE English — Technical English](https://shaiinarab.github.io/ce-english/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/web3-roadmap/)
+- [Quantitative Finance Roadmap](https://shaiinarab.github.io/Quant-roadmap/)
+- [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)
+
+تیم‌های پروژه بر اساس مسئله شکل می‌گیرند؛ دانشجوها می‌توانند از چند مسیر عضو بگیرند و با Project Brief، interfaceهای روشن و بازبینی همتا همکاری کنند.
