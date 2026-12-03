@@ -72,7 +72,7 @@
           <div><label for="zr-level">هدف فعلی</label><select id="zr-level"><option value="starter">ساخت پایه پژوهش</option><option value="paper">حرکت به‌سمت مقاله</option><option value="explore">کاوش چند حوزه</option></select></div>
         </div>
         <div class="planner-grid">
-          <div><label for="zr-sessions">نشست دانشجویی در هفته</label><select id="zr-sessions"><option value="1">۱ نشست</option><option value="2" selected>۲ نشست</option><option value="3">۳ نشست</option></select></div>
+          <div><label for="zr-sessions">تعداد نشست‌های انتخابی</label><select id="zr-sessions"><option value="1">۱ نشست</option><option value="2" selected>۲ نشست</option><option value="3">۳ نشست</option></select></div>
           <div><label for="zr-duration">مدت هر نشست</label><select id="zr-duration"><option value="60">۶۰ دقیقه</option><option value="90" selected>۹۰ دقیقه</option></select></div>
         </div>
         <div style="margin-top:18px"><label>حوزه‌های مورد علاقه (یک حوزه اصلی کافی است)</label>
@@ -120,7 +120,7 @@
       const topicText=chosen.length?chosen.join('، '):'هنوز حوزه‌ای انتخاب نشده';
       const load=fixedHours.toLocaleString('fa-IR',{maximumFractionDigits:2});
       const warning=fixedHours>h ? '<br><strong>تنظیم لازم:</strong> این تعداد نشست به '+load+' ساعت در هفته به‌علاوه تمرین نیاز دارد و از زمان انتخابی بیشتر است؛ تعداد نشست یا مدت را کم کن.' : '<br><strong>زمان تمرین مستقل:</strong> حدود '+independent.toLocaleString('fa-IR',{maximumFractionDigits:1})+' ساعت در هفته پس از نشست‌ها و بازبینی استاد.';
-      output.innerHTML='<strong>مدت هسته:</strong> ماژولار؛ بدون deadline ثابت.<br><strong>نشست دانشجویی:</strong> '+count.toLocaleString('fa-IR')+' × '+minutes.toLocaleString('fa-IR')+' دقیقه در هفته.<br><strong>جلسه استاد مشاور:</strong> ۴۵ تا ۶۰ دقیقه گروهی با تناوب مورد توافق.<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+warning+'<br><strong>مرزبندی:</strong> خروجی هسته، گزارش یا پیش‌نویس اولیه است؛ پذیرش مقاله تضمین نمی‌شود.';
+      output.innerHTML='<strong>مدت هسته:</strong> ماژولار؛ بدون deadline ثابت.<br><strong>نشست دانشجویی:</strong> '+count.toLocaleString('fa-IR')+' × '+minutes.toLocaleString('fa-IR')+' دقیقه در هر چرخه یادگیری.<br><strong>جلسه استاد مشاور:</strong> ۴۵ تا ۶۰ دقیقه گروهی با تناوب مورد توافق.<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+warning+'<br><strong>مرزبندی:</strong> خروجی هسته، گزارش یا پیش‌نویس اولیه است؛ پذیرش مقاله تضمین نمی‌شود.';
     }
     [hours,goal,sessions,duration,...topics].forEach(x=>x.addEventListener('change',update));
     update();
