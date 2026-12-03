@@ -1,9 +1,9 @@
-type RoadmapPhase = { id: string; title: string; weeks: string; status: "planned" | "active" | "done" };
+type RoadmapPhase = { id: string; title: string; deliverable: string; status: "planned" | "active" | "done" };
 const phases: RoadmapPhase[] = [
-  { id: "01", title: "مبانی پژوهش و سواد اطلاعاتی", weeks: "۱–۱۳", status: "planned" },
-  { id: "02", title: "انتخاب موضوع و طراحی پژوهش", weeks: "۱۴–۲۶", status: "planned" },
-  { id: "03", title: "اجرا، داده و تحلیل نتایج", weeks: "۲۷–۳۹", status: "planned" },
-  { id: "04", title: "نگارش، ارائه و ارسال مقاله", weeks: "۴۰–۵۲", status: "planned" }
+  { id: "01", title: "مقاله‌خوانی و سواد منبع", deliverable: "یادداشت انتقادی + جدول منابع", status: "planned" },
+  { id: "02", title: "سؤال و طراحی پژوهش", deliverable: "سؤال محدود + پروتکل", status: "planned" },
+  { id: "03", title: "ساخت baseline و آزمایش", deliverable: "Notebook + نتایج قابل بازبینی", status: "planned" },
+  { id: "04", title: "تحلیل، نگارش و ارائه", deliverable: "گزارش + ارائه علمی", status: "planned" }
 ];
 
 const announce = (message: string): void => {
