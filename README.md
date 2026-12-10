@@ -2,7 +2,7 @@
 
 پرتال فارسی‌محور آموزش پژوهش آکادمیک برای دانشجویان مهندسی کامپیوتر مؤسسه آموزش عالی زند شیراز.
 
-- **وب‌سایت:** https://shaiinarab.github.io/zand-ce-roadmap-research/
+- **وب‌سایت:** https://shaiinarab.github.io/sace-roadmap-research/
 - **Stack:** HTML + CSS, HTMX 4.0.2, TypeScript 7.0.2
 - **میزبانی:** GitHub Pages
 - **زبان:** فارسی (RTL) با اصطلاحات علمی انگلیسی در صورت نیاز
@@ -42,7 +42,7 @@
 - تسهیل‌گرهای همتا تمرین‌ها را در گروه‌های کوچک هدایت می‌کنند.
 - استاد مشاور با تناوب مورد توافق جلسه گروهی دارد؛ نمایندگان گروه‌ها گزارش پنج‌خطی و سؤال‌ها را پیش از جلسه می‌فرستند.
 
-مدل مشترک انجمن برای هدف ۱۰۰ ثبت‌نام تجمعی، کمتر از ۲۰ رایانه، تیم رسمی زیر پنج نفر، بودجه صفر و محل نامشخص در [چارچوب برنامه‌ریزی Zand CE Hub](https://github.com/Shaiinarab/zand-ce-hub/blob/main/06-research/program-planning.md) آمده است. هیچ محل یا تجهیز تأییدنشده‌ای در برنامه موجود فرض نمی‌شود.
+مدل مشترک انجمن برای هدف ۱۰۰ ثبت‌نام تجمعی، کمتر از ۲۰ رایانه، تیم رسمی زیر پنج نفر، بودجه صفر و محل نامشخص در [چارچوب برنامه‌ریزی Zand CE Hub](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/program-planning.md) آمده است. هیچ محل یا تجهیز تأییدنشده‌ای در برنامه موجود فرض نمی‌شود.
 
 ## اصول پژوهش
 
@@ -72,14 +72,14 @@ python3 -m http.server 8080
 
 ## اتصال به اکوسیستم Zand CE
 
-این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/zand-ce-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/zand-ce-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
+این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/sace-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
 
-- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/zand-ce-event-workshop-zero/)
-- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
-- [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-ce-roadmap-research/)
-- [CE English — Technical English](https://shaiinarab.github.io/zand-ce-course-technical-english/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)
-- [Quantitative Finance Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-quant/)
-- [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/)
+- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)
+- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/sace-event-bootcraft/)
+- [Zand Researcher — Research Skills](https://shaiinarab.github.io/sace-roadmap-research/)
+- [CE English — Technical English](https://shaiinarab.github.io/sace-course-technical-english/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)
+- [Quantitative Finance Roadmap](https://shaiinarab.github.io/sace-roadmap-quant/)
+- [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/)
 
 تیم‌های پروژه بر اساس مسئله شکل می‌گیرند؛ دانشجوها می‌توانند از چند مسیر عضو بگیرند و با Project Brief، interfaceهای روشن و بازبینی همتا همکاری کنند.
