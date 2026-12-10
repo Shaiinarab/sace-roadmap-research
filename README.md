@@ -78,7 +78,7 @@ python3 -m http.server 8080
 - [Bootcraft — Systems & Linux](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
 - [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-ce-roadmap-research/)
 - [CE English — Technical English](https://shaiinarab.github.io/zand-ce-course-technical-english/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)
 - [Quantitative Finance Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-quant/)
 - [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/)
 
