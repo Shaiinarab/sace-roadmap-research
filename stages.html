@@ -86,7 +86,8 @@
       const warning=fixedHours>h ? '<br><strong>تنظیم لازم:</strong> این تعداد نشست به '+load+' ساعت در هفته به‌علاوه تمرین نیاز دارد و از زمان انتخابی بیشتر است؛ تعداد نشست یا مدت را کم کن.' : '<br><strong>زمان تمرین مستقل:</strong> حدود '+independent.toLocaleString('fa-IR',{maximumFractionDigits:1})+' ساعت در هفته پس از نشست‌ها و بازبینی استاد.';
       output.innerHTML='<strong>مدت هسته:</strong> ماژولار؛ بدون deadline ثابت.<br><strong>نشست دانشجویی:</strong> '+count.toLocaleString('fa-IR')+' × '+minutes.toLocaleString('fa-IR')+' دقیقه در هر چرخه یادگیری.<br><strong>جلسه استاد مشاور:</strong> ۴۵ تا ۶۰ دقیقه گروهی با تناوب مورد توافق.<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+warning+'<br><strong>مرزبندی:</strong> خروجی هسته، گزارش یا پیش‌نویس اولیه است؛ پذیرش مقاله تضمین نمی‌شود.';
     }
-    [hours,goal,sessions,duration,...topics].forEach(x=>x.addEventListener('change',update));
+    if(!hours||!goal||!sessions||!duration){return;}
+    [hours,goal,sessions,duration,...topics].filter(Boolean).forEach(x=>x.addEventListener('change',update));
     update();
   })();
   </script>
