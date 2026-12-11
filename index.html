@@ -24,14 +24,14 @@
   .planner-topics input{width:auto;margin-left:6px}
   @media(max-width:650px){.planner-grid{grid-template-columns:1fr}}
   </style></head>
-<body>
+<body><a class="skip" href="#main">پرش به محتوای اصلی</a>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">ZR</span><span>ZAND <b>RESEARCHER</b></span></a>
     <nav aria-label="ناوبری اصلی"><a href="#roadmap">نقشه راه</a><a href="#planner">برنامه‌ریز</a><a href="#method">روش یادگیری</a><a href="#deliverables">خروجی‌ها</a><a href="#resources">منابع</a></nav>
     <a class="top-link" href="https://github.com/Shaiinarab/sace-roadmap-research" target="_blank" rel="noreferrer">مخزن GitHub ↗</a>
   </header>
   <nav class="sace-bar" aria-label="ناوبری مسیر"><a href="#start-here"><span class="n">01</span>شروع</a><a href="#roadmap"><span class="n">02</span>نقشه</a><a href="#sace-diag"><span class="n">03</span>آزمون تشخیصی</a><a href="#next-steps"><span class="n">04</span>ادامه</a><a href="#sources"><span class="n">05</span>منابع</a><a href="stages.html"><span class="n">06</span>مراحل</a></nav>
-<main>
+<main id="main">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> RESEARCH SKILLS · COMPUTER ENGINEERING</p>
@@ -122,7 +122,8 @@
       const warning=fixedHours>h ? '<br><strong>تنظیم لازم:</strong> این تعداد نشست به '+load+' ساعت در هفته به‌علاوه تمرین نیاز دارد و از زمان انتخابی بیشتر است؛ تعداد نشست یا مدت را کم کن.' : '<br><strong>زمان تمرین مستقل:</strong> حدود '+independent.toLocaleString('fa-IR',{maximumFractionDigits:1})+' ساعت در هفته پس از نشست‌ها و بازبینی استاد.';
       output.innerHTML='<strong>مدت هسته:</strong> ماژولار؛ بدون deadline ثابت.<br><strong>نشست دانشجویی:</strong> '+count.toLocaleString('fa-IR')+' × '+minutes.toLocaleString('fa-IR')+' دقیقه در هر چرخه یادگیری.<br><strong>جلسه استاد مشاور:</strong> ۴۵ تا ۶۰ دقیقه گروهی با تناوب مورد توافق.<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+warning+'<br><strong>مرزبندی:</strong> خروجی هسته، گزارش یا پیش‌نویس اولیه است؛ پذیرش مقاله تضمین نمی‌شود.';
     }
-    [hours,goal,sessions,duration,...topics].forEach(x=>x.addEventListener('change',update));
+    if(!hours||!goal||!sessions||!duration){return;}
+    [hours,goal,sessions,duration,...topics].filter(Boolean).forEach(x=>x.addEventListener('change',update));
     update();
   })();
   </script>
