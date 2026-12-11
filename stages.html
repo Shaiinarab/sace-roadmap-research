@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="مسیر پژوهش آکادمیک و مقاله‌نویسی برای دانشجویان مهندسی کامپیوتر مؤسسه آموزش عالی زند شیراز">
+  <title>Zand Researcher | مسیر پژوهش آکادمیک — نقشهٔ مراحل</title>
+  <!-- فونت و htmx محلی‌اند: هیچ درخواستی به دامنهٔ بیرونی نمی‌رود -->
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/site.css"><link rel="stylesheet" href="./assets/sace-pathway.css">
+  <script defer src="./assets/htmx.min.js"></script>
+  <script type="module" src="./assets/main.js"></script>
+  <script defer src="./assets/planner.js"></script>
+<style>
+  .planner{border:1px solid #294454;border-radius:22px;padding:24px;background:linear-gradient(145deg,#13232d,#101820)}
+  .planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .planner label{display:block;color:#b8cbd2;font-size:13px;margin-bottom:7px}
+  .planner select,.planner input{width:100%;padding:11px;border:1px solid #38515e;border-radius:10px;background:#0b151d;color:#eef6f7}
+  .planner-output{margin-top:18px;padding:16px;border-radius:14px;background:#0b171f;border:1px solid #2d4857;color:#d9e7e9;min-height:110px}
+  .planner-output strong{color:#b8f36b}
+  .planner-topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .planner-topics label{border:1px solid #38515e;border-radius:999px;padding:7px 12px;margin:0}
+  .planner-topics input{width:auto;margin-left:6px}
+  @media(max-width:650px){.planner-grid{grid-template-columns:1fr}}
+  </style></head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">ZR</span><span>ZAND <b>RESEARCHER</b></span></a>
+    <nav aria-label="ناوبری اصلی"><a href="index.html">نقشه راه</a><a href="index.html#planner">برنامه‌ریز</a><a href="index.html#method">روش یادگیری</a><a href="#deliverables">خروجی‌ها</a><a href="index.html#resources">منابع</a></nav>
+    <a class="top-link" href="https://github.com/Shaiinarab/sace-roadmap-research" target="_blank" rel="noreferrer">مخزن GitHub ↗</a>
+  </header>
+  <nav class="sace-bar" aria-label="ناوبری مسیر"><a href="#start-here"><span class="n">01</span>شروع</a><a href="index.html"><span class="n">02</span>نقشه</a><a href="index.html#sace-diag"><span class="n">03</span>آزمون تشخیصی</a><a href="index.html#next-steps"><span class="n">04</span>ادامه</a><a href="index.html#sources"><span class="n">05</span>منابع</a></nav>
+<main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> RESEARCH SKILLS · COMPUTER ENGINEERING</p>
+        <h1>از کنجکاوی تا<br><em>مقاله علمی قابل دفاع.</em></h1>
+        <p class="lead">یک مسیر عملی برای یادگیری پژوهش، ساختن شواهد، تحلیل داده و نگارش مقاله علمی؛ طراحی‌شده برای دانشجوی مهندسی کامپیوتر در زند شیراز.</p>
+        <div class="hero-actions"><a class="button primary" href="#roadmap">مشاهده مسیر یادگیری <span>←</span></a><a class="button secondary" href="index.html#assessment">شروع با ارزیابی سطح</a></div>
+        <div class="hero-note">نسخه منعطف · دامنه و سرعت یادگیری با زمان واقعی و پیشرفت تنظیم می‌شود.</div>
+      </div>
+      <aside class="hero-panel">
+        <div class="panel-top"><span>RESEARCH PATH / 2027</span><span class="status">IN DESIGN</span></div>
+        <div class="orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">R<span>↗</span></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div>
+        <div class="panel-foot"><span>۴ مرحله</span><span>هسته ماژولار</span><span>خروجی قابل بازبینی</span></div>
+      </aside>
+    </section><section class="sace-start" id="start-here"><p class="sace-eyebrow">SACE START HERE</p><h2>قبل از شروع «پژوهشگر (Researcher)» — این‌ها را چک کن</h2><p class="sace-sub">این کارت نقطهٔ شروع صادقانهٔ مسیر است: اگر پیش‌نیازها را داری شروع کن، اگر نداری همین‌جا مسیر جایگزین را می‌بینی. بعد از آن هم یک آزمون تشخیصی پایین صفحه هست که جایت را دقیق می‌گوید.</p><ul class="sace-reqs"><li><b>یک موضوع کنجکاوی واقعی</b><span>سؤالی که خودت هم دوست داری جوابش را بدانی؛ انگیزه از همین‌جاست.</span></li><li><b>۳۰ خط خواندن در هفته</b><span>مقاله‌خوانی هدایت‌شده از کم شروع می‌شود؛ عادت مهم‌تر از سرعت است.</span></li><li><b>لپ‌تاپ و اینترنت</b><span>برای Zotero، Jupyter و منابع رایگان؛ همه‌چیز آزاد است.</span></li><li><b>صداقت علمی</b><span>نتیجهٔ منفی هم نتیجه است؛ مسیر روی گزارش درست سوار است، نه روی ادعای دروغین.</span></li></ul><div class="sace-meta"><span class="sace-tag">شروع: مبتدی</span><span class="sace-tag">۸ ماژول READ تا SHARE</span><span class="sace-tag">خروجی هر ماژول: artifact</span><span class="sace-tag">همراه استاد و همتا</span></div></section>
+    <section class="metrics" aria-label="ساختار دوره">
+      <div><strong>08</strong><span>ماژول مستقل</span></div><div><strong>1–3</strong><span>نشست‌های انتخابی</span></div><div><strong>45–60</strong><span>دقیقه جلسه هفتگی استاد</span></div><div><strong>01</strong><span>سؤال پژوهشی محدود</span></div>
+    </section>
+    <section class="section" id="roadmap">
+      <div class="section-heading"><div><p class="eyebrow">THE ROADMAP</p><h2>چهار مرحله عملی، با پیشرفت پویا</h2></div><p>پیشرفت با شواهد تسلط سنجیده می‌شود؛ دانشجو ماژول‌ها را با توجه به پیش‌نیاز و هدف پژوهشی انتخاب می‌کند.</p></div>
+      <div class="phase-grid">
+        <article class="phase-card"><span class="phase-number">01</span><p class="phase-tag">READ</p><h3>مقاله‌خوانی و سواد منبع</h3><p>ساختار مقاله، جست‌وجوی علمی، ارزیابی اعتبار و مدیریت منابع با Zotero.</p><div class="phase-meta"><span>READ · FIND</span><span>خروجی: یادداشت یک مقاله + ۵ منبع</span></div></article>
+        <article class="phase-card"><span class="phase-number">02</span><p class="phase-tag">ASK</p><h3>سؤال و طراحی پژوهش</h3><p>محدودکردن مسئله، مرور کوتاه، روش، اخلاق، داده و معیار ارزیابی.</p><div class="phase-meta"><span>ASK · DESIGN</span><span>خروجی: سؤال + پروتکل یک‌صفحه‌ای</span></div></article>
+        <article class="phase-card"><span class="phase-number">03</span><p class="phase-tag">TEST</p><h3>ساخت baseline و آزمایش</h3><p>ابزار حداقلی، Notebook یا روش قابل تکرار، اجرای آزمایش کوچک و ثبت نتایج.</p><div class="phase-meta"><span>BUILD · TEST</span><span>خروجی: نتایج، جدول و نمودار</span></div></article>
+        <article class="phase-card"><span class="phase-number">04</span><p class="phase-tag">EXPLAIN</p><h3>تحلیل و ارائه</h3><p>تفسیر محتاطانه، محدودیت‌ها، نگارش گزارش یا پیش‌نویس کوتاه و ارائه علمی.</p><div class="phase-meta"><span>EXPLAIN · SHARE</span><span>خروجی: گزارش/پیش‌نویس + ارائه</span></div></article>
+      </div>
+    </section><section class="section deliverables" id="deliverables"><div class="section-heading"><div><p class="eyebrow">TARGET OUTPUTS</p><h2>در پایان چه چیزی خواهیم داشت؟</h2></div><p>خروجی‌ها قابل مشاهده و ارزیابی‌اند؛ هیچ داده یا نتیجه‌ای برای زیباتر شدن مقاله جعل نمی‌شود.</p></div><div class="deliverable-grid"><span>یادداشت انتقادی یک مقاله</span><span>۵ منبع مرتبط و جدول مرور</span><span>یک سؤال پژوهشی محدود</span><span>پروتکل یک‌صفحه‌ای</span><span>Notebook یا baseline قابل اجرا</span><span>جدول نتایج و نمودار</span><span>گزارش/پیش‌نویس کوتاه</span><span>ارائه علمی و فهرست گام‌های بعدی</span></div></section><p class="muted" style="margin:2rem 0"><a href="index.html">← برگشت به صفحهٔ اصلی مسیر</a> · <a href="index.html#sace-diag">آزمون تشخیصی</a> · <a href="index.html#next-steps">ادامهٔ مسیر</a></p></main>
+  <footer><span>ZAND RESEARCHER · SHIRAZ</span><span>پژوهش خوب با سؤال درست شروع می‌شود.</span><a href="https://github.com/Shaiinarab/sace-roadmap-research">Source on GitHub ↗</a><nav class="ecosystem-links" aria-label="مسیرهای متصل SACE"><a href="https://shaiinarab.github.io/sace-hub/">SACE Hub</a><a href="https://shaiinarab.github.io/sace-roadmap-everyday-ai/">Everyday AI</a><a href="https://shaiinarab.github.io/sace-roadmap-linux/">Linux</a><a href="https://shaiinarab.github.io/sace-roadmap-windows/">Windows</a><a href="https://shaiinarab.github.io/sace-roadmap-research/">Research</a><a href="https://shaiinarab.github.io/sace-course-technical-english/">CE English</a><a href="https://shaiinarab.github.io/sace-roadmap-web3/">Web3 &amp; DeFi</a><a href="https://shaiinarab.github.io/sace-roadmap-quant/">Quant</a><a href="https://shaiinarab.github.io/sace-roadmap-fintech/">FinTech</a></nav></footer>
+
+  <script>
+  (function(){
+    const hours=document.getElementById('zr-hours');
+    const goal=document.getElementById('zr-level');
+    const output=document.getElementById('zr-plan');
+    const topics=Array.from(document.querySelectorAll('input[name="zr-topic"]'));
+    const sessions=document.getElementById('zr-sessions');
+    const duration=document.getElementById('zr-duration');
+    function update(){
+      const h=Number(hours.value);
+      const count=Number(sessions.value);
+      const minutes=Number(duration.value);
+      const chosen=topics.filter(x=>x.checked).map(x=>x.value);
+      const studentHours=count*minutes/60;
+      const mentorHours=0.75;
+      const fixedHours=studentHours+mentorHours;
+      const independent=Math.max(0,h-fixedHours);
+      let scope='یک سؤال محدود، یک مجموعه‌داده یا سناریوی عمومی، یک baseline و یک معیار اصلی.';
+      if(goal.value==='starter') scope='تمرکز روی مقاله‌خوانی، سواد منبع و مبانی روش؛ هنوز موضوع مقاله را قطعی نکن. '+scope;
+      if(goal.value==='explore') scope='در مرحله کاوش حداکثر دو حوزه را مقایسه کن و سپس فقط یکی را نگه دار. '+scope;
+      if(goal.value==='paper') scope='فقط پس از تأیید استاد مشاور و اثبات دسترسی به داده و روش، پیش‌نویس مقاله را هدف بگیر. '+scope;
+      const topicText=chosen.length?chosen.join('، '):'هنوز حوزه‌ای انتخاب نشده';
+      const load=fixedHours.toLocaleString('fa-IR',{maximumFractionDigits:2});
+      const warning=fixedHours>h ? '<br><strong>تنظیم لازم:</strong> این تعداد نشست به '+load+' ساعت در هفته به‌علاوه تمرین نیاز دارد و از زمان انتخابی بیشتر است؛ تعداد نشست یا مدت را کم کن.' : '<br><strong>زمان تمرین مستقل:</strong> حدود '+independent.toLocaleString('fa-IR',{maximumFractionDigits:1})+' ساعت در هفته پس از نشست‌ها و بازبینی استاد.';
+      output.innerHTML='<strong>مدت هسته:</strong> ماژولار؛ بدون deadline ثابت.<br><strong>نشست دانشجویی:</strong> '+count.toLocaleString('fa-IR')+' × '+minutes.toLocaleString('fa-IR')+' دقیقه در هر چرخه یادگیری.<br><strong>جلسه استاد مشاور:</strong> ۴۵ تا ۶۰ دقیقه گروهی با تناوب مورد توافق.<br><strong>حوزه‌ها:</strong> '+topicText+'<br><strong>دامنه پیشنهادی:</strong> '+scope+warning+'<br><strong>مرزبندی:</strong> خروجی هسته، گزارش یا پیش‌نویس اولیه است؛ پذیرش مقاله تضمین نمی‌شود.';
+    }
+    [hours,goal,sessions,duration,...topics].forEach(x=>x.addEventListener('change',update));
+    update();
+  })();
+  </script>
+<script>window.SACE_DIAG={"title": "آزمون تشخیصی مسیر — اول جایت را پیدا کن، بعد شروع کن", "intro": "به هر مرحله‌ای که بلد نیستی صادقانه «نمی‌دانم» بزن. نتیجه می‌گوید: تازه شروع می‌کنی، وسط مسیری، در آخرین ایستگاهی، یا روی یک مفهوم مشخص گیر کرده‌ای — و دقیقاً همان مفهوم کجاست.", "stages": [{"num": "READ", "title": "مقاله‌خوانی و سواد منبع", "qs": [{"q": "اولین خواندن یک مقاله چه چیزی را می‌دهد؟", "opts": ["همهٔ جزئیات", "سؤال، روش، نتیجه و محدودیت — در یک دور سریع (abstract/intro/conclusion)", "فقط فرمول‌ها", "فقط نام نویسنده"], "a": 1, "concept": "خواندن سه‌دوری مقاله"}, {"q": "سواد منبع یعنی چه؟", "opts": ["هر PDFای معتبر است", "بتوانی اعتبار، روش و محدودیت هر منبع را بسنجی و استنادش کنی", "فقط دانلود", "فقط خلاصه‌کردن"], "a": 1, "concept": "ارزیابی اعتبار منبع"}]}, {"num": "FIND", "title": "جست‌وجو و مدیریت منابع", "qs": [{"q": "جست‌وجوی خوب منبع چه ویژگی‌ای دارد؟", "opts": ["اولین نتیجه", "کلیدواژه‌های روشن، چند پایگاه، و ثبت اینکه چه چیزی پیدا شد و چه چیزی نشد", "فقط گوگل اسکولار اول", "فقط حافظه"], "a": 1, "concept": "جست‌وجوی چندمنبعی نظام‌مند"}, {"q": "Zotero چه کمکی می‌کند؟", "opts": ["فقط ذخیرهٔ فایل", "منبع، فراداده و استناد را نگه می‌دارد تا هیچ ادعایی بی‌منبع نماند", "لازم نیست", "فقط برای کتابخانهٔ شخصی"], "a": 1, "concept": "نقش مدیر منبع"}]}, {"num": "ASK", "title": "سؤال و طراحی پژوهش", "qs": [{"q": "سؤال پژوهش خوب چه فرقی با موضوع کلی دارد؟", "opts": ["فرقی ندارد", "محدود، روشن و قابل پاسخ با شاهد مشخص است (چه کسی، چه چیزی، با چه معیاری)", "هرچه کلی‌تر بهتر", "فقط کوتاه بودن"], "a": 1, "concept": "سؤال محدود و پاسخ‌پذیر"}, {"q": "شکاف پژوهشی (gap) یعنی چه؟", "opts": ["هر موضوعی", "چیزی که منابع موجود نگفته‌اند یا اختلاف دارند — و سؤال تو همان‌جا معنا می‌گیرد", "خالی بودن فهرست منابع", "فقط موضوع جدید"], "a": 1, "concept": "مفهوم شکاف پژوهشی"}]}, {"num": "DESIGN", "title": "روش، اخلاق و معیار ارزیابی", "qs": [{"q": "طرح پژوهش قبل از اجرا چه چیزهایی را تثبیت می‌کند؟", "opts": ["فقط عنوان", "سؤال، روش، داده/نمونه، اخلاق و معیار موفقیت — پیش از دیدن نتیجه", "هیچ", "فقط زمان‌بندی"], "a": 1, "concept": "تثبیت طرح پیش از اجرا"}, {"q": "معیار ارزیابی چرا باید از پیش مشخص شود؟", "opts": ["برای زیبایی", "وگرنه بعد از نتیجه معیار را جابه‌جا می‌کنی و هر نتیجه‌ای «موفق» می‌شود", "لازم نیست", "فقط برای استاد است"], "a": 1, "concept": "معیار از پیش تعریف‌شده"}]}, {"num": "BUILD", "title": "ساخت baseline و ابزار حداقلی", "qs": [{"q": "baseline یعنی چه؟", "opts": ["بهترین راه‌حل ممکن", "ساده‌ترین راه‌حل موجود که بقیه با آن مقایسه می‌شوند؛ بدون baseline ادعای بهبود بی‌معناست", "فقط کد اول", "فقط ابزار گران"], "a": 1, "concept": "نقش baseline"}, {"q": "ابزار حداقلی (MVP پژوهش) چرا؟", "opts": ["برای نمایش", "اول کوچک‌ترین نسخهٔ قابل آزمون؛ پیچیدگی بعد از اینکه فرضیه زنده است", "همیشه از اول کامل", "لازم نیست"], "a": 1, "concept": "ساخت حداقلی قابل آزمون"}]}, {"num": "TEST", "title": "آزمایش کوچک و ثبت شواهد", "qs": [{"q": "آزمایش خوب چه چیزی را ثبت می‌کند؟", "opts": ["فقط نتیجهٔ نهایی", "فرضیه، قدم‌ها، داده/خروجی خام و انحراف از طرح — تا دیگری بازتولید کند", "فقط پرچم/عدد نهایی", "هیچ"], "a": 1, "concept": "ثبت شواهد قابل بازتولید"}, {"q": "وقتی نتیجه با فرضیه نمی‌خواند چه می‌کنی؟", "opts": ["پنهانش کن", "ثبتش کن و در EXPLAIN تفسیرش کن؛ نتیجهٔ منفی هم دانش است", "طرح را بی‌سروصدا عوض کن", "داده را دستکاری کن"], "a": 1, "concept": "برخورد با نتیجهٔ منفی"}]}, {"num": "EXPLAIN", "title": "تحلیل، محدودیت‌ها و تفسیر", "qs": [{"q": "محدودیت (limitation) در گزارش چرا الزامی است؟", "opts": ["برای فروتنی", "نشان می‌دهد ادعا تا کجا می‌ایستد؛ بدون محدودیت، خواننده نمی‌داند کجا گول بخورد", "لازم نیست", "فقط برای مقالهٔ ضعیف"], "a": 1, "concept": "نقش محدودیت‌ها در گزارش"}, {"q": "تفسیر نتیجه با اعلام نتیجه چه فرقی دارد؟", "opts": ["فرقی ندارد", "اعلام: چه شد. تفسیر: چرا، و چه معنایی برای سؤال اولیه دارد", "تفسیر یعنی نظر شخصی بی‌شاهد", "هر دو یکی‌اند"], "a": 1, "concept": "تفسیر در برابر اعلام نتیجه"}]}, {"num": "SHARE", "title": "نگارش و ارائه", "qs": [{"q": "گزارش پژوهشی خوب چه ساختاری دارد؟", "opts": ["فقط نتیجه", "سؤال → روش → شواهد → تفسیر → محدودیت؛ هر ادعا به یک شاهد وصل است", "فقط مقدمه و نتیجه", "فقط فرمول"], "a": 1, "concept": "ساختار گزارش پژوهشی"}, {"q": "بازبینی همتا (peer review) چه کمکی می‌کند؟", "opts": ["فقط اصلاح املا", "چشم دوم خطای روش، ادعای بی‌شاهد و محدودیت گمشده را می‌گیرد", "لازم نیست", "فقط برای مجله است"], "a": 1, "concept": "نقش بازبینی همتا"}]}], "nextLinks": [{"t": "چرخهٔ کامل RTD", "href": "https://shaiinarab.github.io/sace-roadmap-rtd/", "d": "مسئله تا سنجش اثر: نسخهٔ مهندسی‌تر همین پژوهش."}, {"t": "رفتار انسان را هم بفهم", "href": "https://shaiinarab.github.io/sace-roadmap-cyberpsychology/", "d": "روان‌شناسی سایبری: پژوهش وقتی موضوعش انسان است."}, {"t": "یک مسیر تخصصی انتخاب کن", "href": "https://shaiinarab.github.io/sace-roadmap-networking/", "d": "پژوهش روی یک دامنهٔ واقعی: داده، شبکه، لینوکس یا وب."}, {"t": "در هاب ارائه بده", "href": "https://shaiinarab.github.io/sace-hub/programs/", "d": "کارگاه‌ها و رویدادهای پژوهشی SACE برای ارائه و بازبینی."}]};</script><script src="./assets/sace-diag.js"></script></body>
+</html>
