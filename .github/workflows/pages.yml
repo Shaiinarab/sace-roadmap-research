@@ -1,44 +1,43 @@
-name: Deploy Zand Researcher to GitHub Pages
+name: Deploy static roadmap to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - name: Install dependencies
-        run: npm install
-      - name: TypeScript validation and build
-        run: npm run check
+      - name: Checkout
+        uses: actions/checkout@v5
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Stage static site
+      - name: Verify and stage static site
         run: |
-          set -eu
           test -s index.html
-          test -s assets/site.css
-          test -s assets/main.js
-          test -s assets/planner.js
           mkdir -p _site
           cp index.html _site/index.html
-          cp -R assets _site/assets
+          if [ -d assets ]; then cp -r assets _site/assets; fi
+          if [ -f README.md ]; then cp README.md _site/README.md; fi
           touch _site/.nojekyll
+          test -s _site/index.html
+          # assets/ carries the shared pathway CSS + diagnostic engine
+          if [ -d assets ]; then test -s _site/assets/sace-pathway.css; test -s _site/assets/sace-diag.js; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
