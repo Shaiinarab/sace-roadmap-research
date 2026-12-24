@@ -1,85 +1,202 @@
-/* SACE pathway diagnostic engine (shared, config-driven).
-   window.SACE_DIAG = {title, intro, stages:[{num,title,qs:[{q,opts,a,concept}]}]}
-   Scoring: a stage is mastered when ALL its questions are correct.
-   Placement = first unmastered stage. Gaps = unmastered stages at/before
-   placement (prerequisite holes) + concept of the first missed question
-   in the placement stage ("stuck on X"). No storage, no network. */
+/* SACE self-check engine. The result is a starting-point suggestion, not a validated assessment. */
 (function () {
   var cfg = window.SACE_DIAG;
-  var root = document.getElementById('sace-diag');
-  if (!cfg || !root) return;
-  var stages = cfg.stages;
-  var total = stages.reduce(function (n, s) { return n + s.qs.length; }, 0);
-  var idx = 0, answers = {}, done = false;
-  var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  var root = document.getElementById("sace-diag");
+  if (!cfg || !root || !Array.isArray(cfg.stages)) return;
 
-  function flat() {
-    var out = [];
-    stages.forEach(function (s, si) { s.qs.forEach(function (q) { out.push({ s: si, q: q }); }); });
-    return out;
+  var stages = cfg.stages;
+  var items = [];
+  stages.forEach(function (stage, stageIndex) {
+    (stage.qs || []).forEach(function (question, questionIndex) {
+      items.push({ stageIndex: stageIndex, questionIndex: questionIndex, stage: stage, question: question });
+    });
+  });
+
+  var answers = {};
+  var index = 0;
+  var done = false;
+  var unitLabel = cfg.unitLabel || "مرحله";
+
+  function fa(value) {
+    return String(value).replace(/\d/g, function (digit) {
+      return "۰۱۲۳۴۵۶۷۸۹"[Number(digit)];
+    });
   }
-  var items = flat();
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+    });
+  }
+
+  function safeHref(value) {
+    try {
+      var url = new URL(value, window.location.origin);
+      if (url.protocol !== "https:" && url.origin !== window.location.origin) return "#";
+      return esc(url.href);
+    } catch (error) {
+      return "#";
+    }
+  }
+
+  function renderIntro() {
+    root.innerHTML =
+      '<p class="sace-eyebrow">SACE SELF-CHECK · خودارزیابی کوتاه</p>' +
+      '<h2>' + esc(cfg.title) + '</h2>' +
+      '<p class="sace-sub">' + esc(cfg.intro) + '</p>' +
+      '<p class="sace-note">این ابزار فقط یک نقطه شروع پیشنهادی می‌دهد؛ آزمون استاندارد، گواهی پژوهش یا اثبات تسلط نیست.</p>' +
+      '<div class="sace-nav"><button type="button" class="sace-btn" id="sace-start">شروع خودارزیابی</button></div>';
+
+    root.querySelector("#sace-start").addEventListener("click", function () {
+      answers = {};
+      index = 0;
+      done = false;
+      render();
+    });
+  }
 
   function render() {
-    if (done) return report();
-    var it = items[idx], s = stages[it.s], q = it.q, key = 'q' + idx;
-    var pct = Math.round((idx / total) * 100);
-    var html = '<p class="sace-eyebrow">SACE DIAGNOSTIC · ' + fa(idx + 1) + ' / ' + fa(total) + '</p>' +
-      '<h2>' + cfg.title + '</h2><p class="sace-sub">' + cfg.intro + '</p>' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="sace-q"><p class="stage">STAGE ' + s.num + ' · ' + s.title + '</p><h3>' + q.q + '</h3><div class="sace-opts">';
-    q.opts.forEach(function (o, oi) {
-      html += '<button type="button" class="sace-opt' + (answers[key] === oi ? ' sel' : '') + '" data-k="' + key + '" data-v="' + oi + '">' + o + '</button>';
+    if (done || index >= items.length) return report();
+
+    var item = items[index];
+    var stage = item.stage;
+    var question = item.question;
+    var key = "q" + index;
+    var selected = answers[key];
+    var percent = Math.round((index / Math.max(items.length, 1)) * 100);
+    var html =
+      '<p class="sace-eyebrow">SELF-CHECK · ' + fa(index + 1) + ' / ' + fa(items.length) + '</p>' +
+      '<h2>' + esc(cfg.title) + '</h2>' +
+      '<p class="sace-sub">' + esc(cfg.intro) + '</p>' +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + index + '" aria-label="پیشرفت خودارزیابی"><i style="width:' + percent + '%"></i></div>' +
+      '<div class="sace-q">' +
+      '<p class="stage">' + unitLabel + ' ' + esc(stage.num) + ' · ' + esc(stage.title) + '</p>' +
+      '<h3 tabindex="-1">' + esc(question.q) + '</h3>' +
+      '<div class="sace-opts" role="group" aria-label="گزینه‌های پاسخ">';
+
+    question.opts.forEach(function (option, optionIndex) {
+      var isSelected = selected === optionIndex;
+      html += '<button type="button" class="sace-opt' + (isSelected ? ' sel' : '') + '" data-v="' + optionIndex + '" aria-pressed="' + String(isSelected) + '">' + esc(option) + '</button>';
     });
-    html += '<button type="button" class="sace-opt' + (answers[key] === -1 ? ' sel' : '') + '" data-k="' + key + '" data-v="-1">نمی‌دانم — رد شو</button></div></div>' +
-      '<div class="sace-nav">' +
-      '<button type="button" class="sace-btn" id="sace-next" ' + (answers[key] === undefined ? 'disabled' : '') + '>' +
-      (idx === total - 1 ? 'دیدن نتیجه من' : 'سوال بعد') + '</button>' +
-      (idx > 0 ? '<button type="button" class="sace-btn ghost" id="sace-prev">سوال قبل</button>' : '') +
-      '<span class="sace-count">مرحله: ' + s.title + ' — برای هر مرحله باید همه سوال‌هایش درست باشد تا «مسلط» شمرده شوی.</span></div>';
+
+    var skipped = selected === -1;
+    html += '<button type="button" class="sace-opt' + (skipped ? ' sel' : '') + '" data-v="-1" aria-pressed="' + String(skipped) + '">نمی‌دانم — رد شو</button>' +
+      '</div></div><div class="sace-nav">' +
+      '<button type="button" class="sace-btn" id="sace-next" ' + (selected === undefined ? "disabled" : "") + '>' +
+      (index === items.length - 1 ? "دیدن نتیجه" : "ثبت و ادامه") + '</button>' +
+      (index > 0 ? '<button type="button" class="sace-btn ghost" id="sace-prev">پرسش قبل</button>' : "") +
+      '<span class="sace-count">' + unitLabel + ': ' + esc(stage.title) + ' · پاسخ‌ها فقط برای همین خودارزیابی استفاده می‌شوند.</span></div>';
+
     root.innerHTML = html;
-    root.querySelectorAll('.sace-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
-        answers[b.dataset.k] = +b.dataset.v;
-        root.querySelectorAll('.sace-opt').forEach(function (x) { x.classList.toggle('sel', x === b); });
-        document.getElementById('sace-next').disabled = false;
+
+    root.querySelectorAll("[data-v]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        answers[key] = Number(button.dataset.v);
+        root.querySelectorAll("[data-v]").forEach(function (option) {
+          var active = option === button;
+          option.classList.toggle("sel", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
+        root.querySelector("#sace-next").disabled = false;
       });
     });
-    var nx = document.getElementById('sace-next');
-    if (nx) nx.addEventListener('click', function () { if (idx === total - 1) { done = true; report(); } else { idx++; render(); } });
-    var pv = document.getElementById('sace-prev');
-    if (pv) pv.addEventListener('click', function () { idx--; render(); });
+
+    root.querySelector("#sace-next").addEventListener("click", function () {
+      if (answers[key] === undefined) return;
+      if (index === items.length - 1) {
+        done = true;
+        report();
+      } else {
+        index += 1;
+        render();
+      }
+    });
+
+    var previous = root.querySelector("#sace-prev");
+    if (previous) {
+      previous.addEventListener("click", function () {
+        index -= 1;
+        render();
+      });
+    }
+
+    root.querySelector(".sace-q h3")?.focus();
   }
 
   function report() {
-    var per = stages.map(function (s, si) {
-      var right = 0, tot = s.qs.length, firstMiss = null;
-      s.qs.forEach(function (q, qi) {
-        var pos = items.findIndex(function (x) { return x.s === si; }) + qi;
-        if (answers['q' + pos] === q.a) right++;
-        else if (!firstMiss) firstMiss = q.concept;
+    var perStage = stages.map(function (stage, stageIndex) {
+      var correct = 0;
+      var skipped = 0;
+      var total = stage.qs.length;
+
+      stage.qs.forEach(function (question, questionIndex) {
+        var itemIndex = items.findIndex(function (item) {
+          return item.stageIndex === stageIndex && item.questionIndex === questionIndex;
+        });
+        var answer = answers["q" + itemIndex];
+        if (answer === question.a) correct += 1;
+        if (answer === -1) skipped += 1;
       });
-      return { s: s, right: right, tot: tot, ok: right === tot, miss: firstMiss };
+
+      return {
+        stage: stage,
+        index: stageIndex,
+        correct: correct,
+        skipped: skipped,
+        total: total,
+        allCorrect: correct === total
+      };
     });
-    var place = per.findIndex(function (p) { return !p.ok; });
-    if (place === -1) place = per.length; // all mastered
-    var gaps = per.filter(function (p) { return !p.ok; });
-    var verdict, detail;
-    if (place === 0) { verdict = 'در نقطه شروع هستی — و این بهترین جای شروع است.'; detail = 'از مرحله صفر شروع کن؛ پایین این صفحه کارت شروع مسیر هست. هیچ میان‌بری لازم نیست: هر مرحله روی قبلی سوار می‌شود.'; }
-    else if (place >= per.length - 1) { verdict = 'در آخرین ایستگاه مسیر هستی.'; detail = 'تقریبا همه مراحل را بلدی؛ روی پروژه پایانی و یک شاخه تخصصی تمرکز کن، نه روی شروع دوباره.'; }
-    else { verdict = 'جایگاه تو: مرحله «' + per[place].s.title + '» — درست وسط مسیر.'; detail = 'مراحل قبل را مسلطی. این‌جا گیر کرده‌ای روی مفهومی مشخص (پایین)، و بقیه مسیر روی همین مفهوم سوار می‌شود.'; }
-    if (place === per.length) { verdict = 'همه مراحل را مسلطی — وقتش پروژه پایانی است.'; detail = 'آزمون تشخیصی مسیر را کامل پاس کردی. حالا خروجی واقعی بساز و در کارگاه‌های مرتبط ارایه بده.'; }
-    var stuck = gaps.length ? ('<p><b>گیر اصلی تو:</b> ' + gaps[0].s.title + ' — مفهوم «' + (gaps[0].miss || gaps[0].s.title) + '». اول همین را رفع کن، بعد برگرد سراغ سوال‌ها.</p>') : '';
-    var gapList = gaps.length > 1 ? '<p><b>حفره‌های پیش‌نیاز</b> (مراحل بلدنشده پیش از جایگاهت): ' + gaps.slice(1).map(function (g) { return g.s.title; }).join('، ') + ' — ترتیب یادگیری را از همین‌ها بچین.</p>' : '';
-    var rows = per.map(function (p) {
-      return '<li><span>' + p.s.num + ' · ' + p.s.title + '</span><span class="' + (p.ok ? 'ok' : 'gap') + '">' + (p.ok ? '✓ مسلط (' + fa(p.right) + '/' + fa(p.tot) + ')' : '✗ نیاز به کار (' + fa(p.right) + '/' + fa(p.tot) + ') — مفهوم: ' + (p.miss || '—')) + '</span></li>';
-    }).join('');
-    root.innerHTML = '<p class="sace-eyebrow">SACE DIAGNOSTIC · RESULT</p><h2>نتیجه تشخیص جایگاهی</h2>' +
-      '<div class="sace-result"><h3 class="verdict">' + verdict + '</h3><p>' + detail + '</p>' + stuck + gapList +
-      '<ul class="sace-stages">' + rows + '</ul>' +
-      (cfg.nextLinks ? '<div class="sace-links">' + cfg.nextLinks.map(function (l) { return '<a class="sace-link" href="' + l.href + '"><b>' + l.t + '</b><span>' + l.d + '</span></a>'; }).join('') + '</div>' : '') +
-      '<div class="sace-nav"><button type="button" class="sace-btn ghost" id="sace-restart">آزمون دوباره</button></div></div>';
-    document.getElementById('sace-restart').addEventListener('click', function () { idx = 0; answers = {}; done = false; render(); root.scrollIntoView({ behavior: 'smooth' }); });
+
+    var placement = perStage.findIndex(function (stage) { return !stage.allCorrect; });
+    if (placement === -1) placement = perStage.length;
+
+    var correctTotal = perStage.reduce(function (sum, stage) { return sum + stage.correct; }, 0);
+    var skippedTotal = perStage.reduce(function (sum, stage) { return sum + stage.skipped; }, 0);
+    var reviewStages = perStage.filter(function (stage) { return !stage.allCorrect; });
+
+    var verdict;
+    var detail;
+    if (placement === 0) {
+      verdict = "پیشنهاد شروع: " + unitLabel + " ۱ — " + perStage[0].stage.title;
+      detail = "برای شروع، روی مرحله پایه تمرکز کن و خروجی کوچک آن را بساز.";
+    } else if (placement === perStage.length) {
+      verdict = "پاسخ‌های ثبت‌شده در همه مراحل درست بود.";
+      detail = "گام بعد، ساخت یک خروجی پژوهشی واقعی و بازبینی آن با استاد یا همتاست.";
+    } else {
+      verdict = "پیشنهاد شروع: " + unitLabel + " " + fa(placement + 1) + " — " + perStage[placement].stage.title;
+      detail = "این پیشنهاد فقط از پاسخ‌های همین خودارزیابی کوتاه به دست آمده است؛ مراحل قبلی را نیز با خروجی واقعی تمرین کن.";
+    }
+
+    var reviewHtml = reviewStages.length
+      ? '<ul class="sace-gaps">' + reviewStages.map(function (stage) {
+          return '<li><b>' + unitLabel + ' ' + fa(stage.index + 1) + ' · ' + esc(stage.stage.title) + '</b>: ' +
+            fa(stage.correct) + '/' + fa(stage.total) + ' پاسخ درست؛ ' + fa(stage.skipped) + ' ردشده</li>';
+        }).join("") + '</ul>'
+      : "<p>در این مجموعه پرسشی برای مرور مشخص نشد.</p>";
+
+    var links = (Array.isArray(cfg.nextLinks) ? cfg.nextLinks : []).map(function (link) {
+      return '<a class="sace-link" href="' + safeHref(link.href) + '" rel="noopener noreferrer"><b>' +
+        esc(link.t) + '</b><span>' + esc(link.d) + '</span></a>';
+    }).join("");
+
+    root.innerHTML =
+      '<p class="sace-eyebrow">SELF-CHECK · RESULT</p>' +
+      '<h2>نقطه شروع پیشنهادی</h2>' +
+      '<div class="sace-result"><h3 class="verdict">' + esc(verdict) + '</h3><p>' + esc(detail) + '</p>' +
+      '<p class="sace-note">خلاصه: ' + fa(correctTotal) + ' از ' + fa(items.length) + ' پاسخ درست؛ ' + fa(skippedTotal) +
+      ' پرسش ردشده. دو پرسش برای هر مرحله، نمونه‌ای بسیار کوچک است و تسلط پژوهشی را اثبات نمی‌کند.</p>' +
+      '<ul class="sace-stages">' + perStage.map(function (stage) {
+        return '<li><span>' + esc(stage.stage.num) + ' · ' + esc(stage.stage.title) + '</span><span class="' +
+          (stage.allCorrect ? "ok" : "gap") + '">' + fa(stage.correct) + '/' + fa(stage.total) + ' درست' +
+          (stage.allCorrect ? " · پاسخ‌های این بخش درست بود" : " · برای مرور مناسب است") + '</span></li>';
+      }).join("") + '</ul>' +
+      '<h3>مراحل پیشنهادی برای مرور</h3>' + reviewHtml +
+      '<h3>مسیرهای مرتبط</h3><div class="sace-links">' + (links || "<p>از نقشه راه اصلی شروع کن.</p>") + '</div>' +
+      '<div class="sace-nav"><button type="button" class="sace-btn ghost" id="sace-restart">شروع دوباره</button></div></div>';
+
+    root.querySelector("#sace-restart").addEventListener("click", renderIntro);
   }
-  render();
+
+  renderIntro();
 })();
