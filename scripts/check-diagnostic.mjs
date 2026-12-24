@@ -7,7 +7,7 @@ const assert = (condition, message) => {
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 function getConfig(html, file) {
-  const match = html.match(/window\\.SACE_DIAG\\s*=\\s*(\\{[\\s\\S]*?\\});/);
+  const match = html.match(/window\.SACE_DIAG\s*=\s*(\{[\s\S]*?\});/);
   if (!match) {
     errors.push(file + ": window.SACE_DIAG configuration not found");
     return null;
