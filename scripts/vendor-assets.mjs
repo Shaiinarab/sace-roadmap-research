@@ -1,12 +1,6 @@
-// Copies the runtime dependencies out of node_modules into assets/, so the
-// published page never asks a CDN for anything.
-//
-// Why: fonts.googleapis.com and cdn.jsdelivr.net do not reliably answer from
-// Iran, and the failure mode is silent — the page loads, in a system font,
-// with the interactivity dead. Vendoring turns that into a build-time fact.
-//
-// Run via `npm run build`. Output is committed so the site also works when the
-// build is skipped.
+// Copies the pinned local font files from node_modules into assets/.
+// The published pages load fonts locally and do not request a font CDN.
+// Run via `npm run vendor` or the production build.
 
 import { copyFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
