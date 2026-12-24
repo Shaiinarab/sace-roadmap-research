@@ -10,7 +10,7 @@ verified: 2026-12-11
 
 # Zand Researcher | مسیر پژوهش آکادمیک — agent instructions
 
-Repo `sace-roadmap-research` (folder `roadmaps/zand-researcher/`, independent git clone — the Uni
+Repo `sace-roadmap-research` (folder `association/roadmaps/zand-researcher/`, independent git clone — the Uni
 workspace is not one repo, so there is no workspace-level undo here).
 
 ## Read first (pointers, do not rediscover)
