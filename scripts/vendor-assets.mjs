@@ -22,19 +22,14 @@ const need = async (p) => {
     await access(p);
   } catch {
     console.error(`✖ missing dependency file: ${p}`);
-    console.error('  run: npm install');
+    console.error('  run: npm ci');
     process.exit(1);
   }
 };
 
 await mkdir(FONTS, { recursive: true });
 
-// 1. htmx — pinned in package.json, copied verbatim.
-const htmx = join(NM, 'htmx.org/dist/htmx.min.js');
-await need(htmx);
-await copyFile(htmx, join(ASSETS, 'htmx.min.js'));
-
-// 2. Vazirmatn — the Persian face. Subsets stay separate so a page that never
+// 1. Vazirmatn — the Persian face. Subsets stay separate so a page that never
 //    renders Latin text never downloads the Latin file.
 const FONT_PKG = join(NM, '@fontsource-variable/vazirmatn/files');
 const subsets = [
@@ -61,4 +56,4 @@ await writeFile(
   'utf8',
 );
 
-console.log(`✓ vendored: htmx.min.js + ${subsets.length} Vazirmatn subsets + fonts.css`);
+console.log(`✓ vendored: ${subsets.length} Vazirmatn subsets + fonts.css`);
