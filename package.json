@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit",
     "vendor": "node scripts/vendor-assets.mjs",
     "build": "npm run typecheck && npm run vendor && tsc",
-    "check": "npm run typecheck"
+    "check": "node scripts/check-diagnostic.mjs && npm run typecheck"
   },
   "devDependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.0",
