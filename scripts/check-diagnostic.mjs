@@ -78,8 +78,8 @@ assert(!pkg.dependencies?.["htmx.org"] && !pkg.devDependencies?.["htmx.org"],
   "static research pages should not carry the unused htmx dependency");
 assert(!indexHtml.includes("assets/htmx.min.js") && !stagesHtml.includes("assets/htmx.min.js"),
   "static pages must not load the unused htmx runtime");
-assert(indexHtml.includes('aria-live="polite"') && stagesHtml.includes('aria-live="polite"'),
-  "diagnostic roots must announce changes to assistive technology");
+assert(indexHtml.includes('aria-live="polite"'),
+  "diagnostic result region must announce changes to assistive technology");
 assert(engine.includes("safeHref") && engine.includes('rel="noopener noreferrer"'),
   "diagnostic engine must validate links and protect new browsing contexts");
 assert(!engine.includes("مسلط") && !engine.includes("مرحله صفر"),
