@@ -1,0 +1,27 @@
+name: Quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate diagnostic and typecheck
+        run: npm run check
+      - name: Build static assets
+        run: npm run build
+      - name: Verify static output
+        run: test -s assets/main.js && test -s assets/fonts.css
