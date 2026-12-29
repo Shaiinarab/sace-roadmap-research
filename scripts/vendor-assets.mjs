@@ -1,12 +1,6 @@
-// Copies the runtime dependencies out of node_modules into assets/, so the
-// published page never asks a CDN for anything.
-//
-// Why: fonts.googleapis.com and cdn.jsdelivr.net do not reliably answer from
-// Iran, and the failure mode is silent — the page loads, in a system font,
-// with the interactivity dead. Vendoring turns that into a build-time fact.
-//
-// Run via `npm run build`. Output is committed so the site also works when the
-// build is skipped.
+// Copies the pinned local font files from node_modules into assets/.
+// The published pages load fonts locally and do not request a font CDN.
+// Run via `npm run vendor` or the production build.
 
 import { copyFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -22,19 +16,14 @@ const need = async (p) => {
     await access(p);
   } catch {
     console.error(`✖ missing dependency file: ${p}`);
-    console.error('  run: npm install');
+    console.error('  run: npm ci');
     process.exit(1);
   }
 };
 
 await mkdir(FONTS, { recursive: true });
 
-// 1. htmx — pinned in package.json, copied verbatim.
-const htmx = join(NM, 'htmx.org/dist/htmx.min.js');
-await need(htmx);
-await copyFile(htmx, join(ASSETS, 'htmx.min.js'));
-
-// 2. Vazirmatn — the Persian face. Subsets stay separate so a page that never
+// 1. Vazirmatn — the Persian face. Subsets stay separate so a page that never
 //    renders Latin text never downloads the Latin file.
 const FONT_PKG = join(NM, '@fontsource-variable/vazirmatn/files');
 const subsets = [
@@ -61,4 +50,4 @@ await writeFile(
   'utf8',
 );
 
-console.log(`✓ vendored: htmx.min.js + ${subsets.length} Vazirmatn subsets + fonts.css`);
+console.log(`✓ vendored: ${subsets.length} Vazirmatn subsets + fonts.css`);
